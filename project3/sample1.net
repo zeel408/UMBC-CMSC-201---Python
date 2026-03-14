@@ -1,0 +1,34 @@
+{
+  "switchboards": {
+    "443": {
+      "trunk_lines": [
+        410
+      ],
+      "phones": {
+        "1321332": {
+          "connected_to": 1123412,
+          "call_status": "not in use"
+        }
+      }
+    },
+    "410": {
+      "trunk_lines": [
+        443,
+        656
+      ],
+      "phones": {}
+    },
+    "656": {
+      "trunk_lines": [
+        410
+      ],
+      "phones": {
+        "1123412": {
+          "connected_to": 1321332,
+          "call_status": "not in use"
+        }
+      }
+    }
+  },
+  "phone_connections": {}
+}

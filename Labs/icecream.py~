@@ -1,0 +1,18 @@
+"""
+file: icecream.py
+author: zeel patel
+date: 9/25/23
+section: 44
+description:
+"""
+ice_cream_flavors=["vanilla" , "strawberry" , "chocolate"]
+toppings=["caramel" , "marshmallow" , "gummi bears"]
+
+for ice in ice_cream_flavors :
+    for ic in toppings:
+        if ice == "strawberry":
+            print(" strawberry is fine on its own " )
+        else:
+            print( ice + " is tasty with " + ic ) 
+
+       

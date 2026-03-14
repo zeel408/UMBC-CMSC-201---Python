@@ -1,0 +1,50 @@
+"""
+file: tricky_room.py
+author : zeel patel
+date: 9/22/23
+section : 44
+email: zeelp1@umbc.edu
+"""
+one=int(input("what is first number  in the combination lock? "))
+two=int(input("what is the second number in the combination lock? "))
+
+s1=input("what is position of first switch (up/down)? ")
+s2=input("what is position of second switch (up/down)? ")
+s3=input ("what is position of third switch (up/dowm)? ")
+
+count=0
+if s1=='up':
+    count += 1
+if s2=='up':
+    count += 1
+if s3=='up':
+    count += 1
+
+if (one+two==36) and (count==2):
+    print("locked opened , access granted")
+elif(one+two==36) and (count==2):
+    print("not opened")
+else:
+    print("try again")
+
+date = int(input("what day of sept 2023 is it?"))
+
+if date < 1 or date>30:
+    print(f"that day {date} is out of range, you must enter a number between 1 and 3")
+else:
+    if date % 10 == 1 and date!=11:
+        suffix ="st"
+    elif date % 10 == 2 and date!=12:
+        suffix="nd"
+    elif day % 10 == 3 and day !=13:
+        suffix="rd"
+    else:
+        suffix="th"
+        
+    week=["friday", "saturday", "sunday" , "monday", "tuesday", "wednesday", "thursday"]
+    weeks=week[(date-1) % 7]
+ print(f"september {date}{suffix} is a {week}")
+ 
+        
+    
+    

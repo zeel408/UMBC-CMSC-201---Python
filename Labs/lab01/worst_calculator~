@@ -1,0 +1,15 @@
+"""
+file: worst_calculator.py
+Author: Zeel Patel
+date: 9/7/23
+section: 44
+e-mail: zeelp1@umbc.edu
+description: were going to write a program which inputs two integers and then add it.
+"""
+num1=int(input("enter integer 1:"))
+num2=int(input("enter integer 2:"))
+print("the sum of the integers" +str(num1)+"and"+str(num2)+"is"+str(num1+num2))
+f1=float(input("enter float 1:"))
+f2=float(input("enter float 2:"))
+f3=float(input("enter float 3:"))
+print("the product of the floats"+str(f1)+"and"+str(f2)+"and"+str(f3)+"is"+str(f1*f2*f3))

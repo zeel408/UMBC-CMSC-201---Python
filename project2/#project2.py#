@@ -1,0 +1,180 @@
+import random
+
+# Constants
+RED_PLAYER = "R"
+BLUE_PLAYER = "B"
+EMPTY_SPACE = "."
+FLAG = "F"
+
+def initialize_board(length, width):
+    # Create an empty game board
+    board = [[EMPTY_SPACE] * width for _ in range(length)]
+    return board
+
+def load_pieces(file_name):
+    # Read pieces from file and return a list of tuples (strength, count)
+    pieces = []
+    with open(file_name, 'r') as file:
+        for line in file:
+            line = line.strip().split()
+            if line[0] == 'F':
+                pieces.append((FLAG, int(line[1])))
+            else:
+                pieces.append((int(line[0]), int(line[1])))
+    return pieces
+
+def move_pieces(board, pieces, player, starting_row):
+    # Place pieces on the board for a given player
+    # Modify the board in place
+    row, col = starting_row, 0
+
+    for strength, count in pieces:
+        for _ in range(count):
+            # Find the first empty spot on the board
+            while row < len(board) and col < len(board[row]) and board[row][col] != EMPTY_SPACE:
+                col += 1
+                if col == len(board[row]):
+                    col = 0
+                    row += 1
+                    if row == len(board):
+                        row = starting_row
+                        col = 0
+
+            # Check if the current position is out of bounds
+            if row >= len(board) or col >= len(board[row]):
+                print("Error: Index out of bounds. row =", row, "col =", col)
+                print("Board dimensions:", len(board), len(board[0]))
+                return
+
+            # Place the piece on the board
+            board[row][col] = f'{player}{strength}'
+
+            # Move to the next position
+            col += 1
+            if col == len(board[row]):
+                col = 0
+                row += 1
+                if row == len(board):
+                    row = starting_row
+                    col = 0
+
+
+
+
+                # Check if the new position is out of bounds
+                if row >= len(board) or col >= len(board[row]):
+                    print("Error: Index out of bounds. row =", row, "col =", col)
+                    print("Board dimensions:", len(board), len(board[0]))
+                    return
+
+            board[row][col] = f'{player}{strength}'
+            col += 1
+            if col == len(board[row]):
+                col = 0
+                row += 1
+
+
+
+def draw_board(board):
+    # Display the current state of the board
+    print("    ", end="")
+    for i in range(len(board[0])):
+        print(f"{i:3}", end="")
+    print()
+    for i, row in enumerate(board):
+        print(f"{i:2}  {'  '.join(cell for cell in row)}")
+
+def is_valid_position(position, board, player):
+    # Check if the position is valid for the given player
+    row, col = map(int, position.split())
+    if not (0 <= row < len(board) and 0 <= col < len(board[0])):
+        return False
+    if board[row][col] == EMPTY_SPACE or board[row][col][0] != player:
+        return False
+    return True
+
+def move_piece(board, start_position, end_position, player):
+    # Move the piece on the board
+    start_row, start_col = map(int, start_position.split())
+    end_row, end_col = map(int, end_position.split())
+
+    piece = board[start_row][start_col]
+    board[start_row][start_col] = EMPTY_SPACE
+
+    if board[end_row][end_col][0] == FLAG:
+        # Capture the flag
+        print(f'{player} player captured the flag!')
+        board[end_row][end_col] = f'{player}F'
+    else:
+        # Combat
+        opponent = board[end_row][end_col]
+        if int(piece[1:]) >= int(opponent[1:]):
+            print(f'{player} player wins the combat!')
+            board[end_row][end_col] = f'{player}{piece[1:]}'
+        else:
+            print(f'{player} player loses the combat!')
+            board[end_row][end_col] = opponent
+
+def check_winner(board):
+    # Check if there is a winner
+    red_flags = any(cell[0] == 'R' and cell[1] == 'F' for row in board for cell in row)
+    blue_flags = any(cell[0] == 'B' and cell[1] == 'F' for row in board for cell in row)
+
+    if not red_flags:
+        return BLUE_PLAYER
+    elif not blue_flags:
+        return RED_PLAYER
+    else:
+        return None
+
+def tactego(pieces_file, length, width, seed):
+    # Game setup
+    board = initialize_board(length, width)
+    pieces = load_pieces(pieces_file)
+
+    # Separate red and blue pieces
+    red_pieces = [piece for piece in pieces if piece[0] != FLAG]
+    blue_pieces = [piece for piece in pieces if piece[0] != FLAG]
+
+    # Shuffle pieces for both players
+    random.seed(seed)
+    random.shuffle(red_pieces)
+    random.shuffle(blue_pieces)
+
+    # Place pieces on the board for both players
+    moving_pieces(board, red_pieces, RED_PLAYER, starting_row=0)
+    moving_pieces_pieces(board, blue_pieces, BLUE_PLAYER, starting_row=length-1)
+
+    # Game loop without using break
+    game_over = False
+    while not game_over:
+        draw_board(board)
+        player = RED_PLAYER if len(red_pieces) > len(blue_pieces) else BLUE_PLAYER
+
+        # Get the player's move
+        start_position = input(f'Select Piece to Move by Position >> ')
+        if not is_valid_position(start_position, board, player):
+            print("Invalid starting position. Try again.")
+            continue
+
+        end_position = input(f'Select Position to move Piece >> ')
+        if not is_valid_position(end_position, board, player):
+            print("Invalid ending position. Try again.")
+            continue
+
+        # Move the piece and handle combat
+        move_piece(board, start_position, end_position, player)
+
+        # Check for a winner
+        winner = check_winner(board)
+        if winner:
+            print(f'{winner} player wins!')
+            game_over = True
+
+if __name__ == '__main__':
+    seed = input('What is seed? ')
+    file_name = input('What is the filename for the pieces? ')
+    length = int(input('What is the length? '))
+    width = int(input('What is the width? '))
+    tactego(file_name, length, width, seed)
+
